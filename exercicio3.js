@@ -1,3 +1,4 @@
+
 const produtos = [
   { id: 1, nome: "Mouse sem fio", categoria: "Periféricos", preco: 89.90, estoque: 15, ativo: true },
   { id: 2, nome: "Teclado mecânico", categoria: "Periféricos", preco: 249.90, estoque: 8, ativo: true },
@@ -19,7 +20,7 @@ console.log("Quantidade de Produtos Cadastrados: " + produtos.length)
 
 console.log("\nTodos Os Produtos: ")
 produtos.forEach(produto => {
-    console.log(produto.id + "- " + produto.nome + " - " + produto.preco);
+    console.log(produto.id + "- " + produto.nome + " - R$" + produto.preco.toFixed(2));
 });
 
 let categoria = produtos.filter(produto => produto.categoria === "Acessórios")
@@ -32,7 +33,18 @@ let estoque = produtos.filter(produto => produto.estoque > 0)
 console.log("\nProdutos em Estoque: " + estoque.length)
 
 let ativos = produtos.filter(produto => produto.ativo === true && produto.estoque > 0)
-console.log("\nProdutos Ativos em Estoque: " + ativos.length)
+console.log("\nProdutos Ativos em Estoque: ");
+
+ativos.forEach(produto => {
+    console.log(
+        "ID: " + produto.id +
+        " - Nome: " + produto.nome +
+        " - Categoria: " + produto.categoria +
+        " - Preço: R$" + produto.preco.toFixed(2) +
+        " - Estoque: " + produto.estoque +
+        " - Ativo: " + produto.ativo
+    );
+});
 
 // EXERCÍCIO 4 - Buscando produto pelo ID
 
@@ -41,7 +53,7 @@ function buscarProdutoPorId(id) {
 }
 
 // Testando com ID 3
-const produtoEncontrado = buscarProdutoPorId(3);
+let produtoEncontrado = buscarProdutoPorId(3);
 
 if (produtoEncontrado) {
     console.log("\nProduto encontrado:", produtoEncontrado);
@@ -50,12 +62,60 @@ if (produtoEncontrado) {
 }
 
 // Testando com ID 99
-const produtoNaoEncontrado = buscarProdutoPorId(99);
+produtoEncontrado = buscarProdutoPorId(99);
 
-if (produtoNaoEncontrado) {
-    console.log("\nProduto encontrado:", produtoNaoEncontrado);
+if (produtoEncontrado) {
+    console.log("\nProduto encontrado:", produtoEncontrado);
 } else {
     console.log("\nProduto não encontrado");
 }
 
+// Exercicio 5 - Map
+
+let nomesProdutos = produtos.map(produto => produto.nome);
+let resumoProdutos = produtos.map(produto => {
+    return {
+        id: produto.id,
+        nome: produto.nome,
+        preco: produto.preco
+    };
+});
+console.log(resumoProdutos);
+
+// Exercicio 6 - Atualização
+
+let produtoAtualizado = buscarProdutoPorId(2);
+
+produtoAtualizado = {
+    ...produtoAtualizado,
+    preco: 199.90
+};
+
+console.log(produtoAtualizado);
+
+// Exercicio 7 - Atualização do vetor
+
+let produtosAtualizados = produtos.map(produto => {
+    if (produto.id === 5) {
+        return {
+            ...produto,
+            estoque: 10
+        };
+    }
+    return produto;
+});
+
+console.log(produtosAtualizados);
+
+// Exercicio 8 - Inclução e Remoção
+
+let produtoNovo = { id: 11, nome: "Cadeira Gamer", categoria: "Móveis", preco: 499.90, estoque: 5, ativo: true };
+
+let produtosComNovo = [...produtos, produtoNovo];
+
+console.log(produtosComNovo);
+
+let produtosSemRemovido = produtosComNovo.filter(produto => produto.id !== 6);
+
+console.log(produtosSemRemovido);
 
